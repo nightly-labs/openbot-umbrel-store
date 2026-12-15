@@ -1,5 +1,5 @@
 # Makes the app folder of the latest OpenBot release with the generator of that release
-# (scripts/umbrel-app.ts in nightly-labs/openbot) and commits it. It never goes to an older release.
+# (scripts/umbrel-app.ts in openbot-hub/openbot) and commits it. It never goes to an older release.
 name: Update OpenBot
 
 on:
@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "$VERSION" ]]; then
-            tag=$(gh release list --repo nightly-labs/openbot --exclude-drafts --exclude-pre-releases \
+            tag=$(gh release list --repo openbot-hub/openbot --exclude-drafts --exclude-pre-releases \
               --limit 50 --json tagName --jq '[.[] | select(.tagName | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))][0].tagName')
             VERSION=${tag#v}
           fi
@@ -74,7 +74,7 @@ jobs:
         if: steps.release.outputs.make == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: nightly-labs/openbot
+          repository: openbot-hub/openbot
           ref: ${{ inputs.source-ref || format('v{0}', steps.release.outputs.version) }}
           path: openbot-source
           persist-credentials: false
